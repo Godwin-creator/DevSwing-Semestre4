@@ -1,0 +1,74 @@
+///*
+// * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+// * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
+// */
+//package dev;
+//
+//import javax.swing.JButton;
+//import javax.swing.JFrame;
+//import javax.swing.JLabel;
+//import javax.swing.JPanel;
+//import javax.swing.JTextField;
+//
+///**
+// *
+// * @author Godwin
+// */
+//public class Connexion {
+//    public static void main(String[] args) {
+//        JFrame fenetre = new JFrame("Page de connexion");
+//        fenetre.setSize(350, 200);
+//        fenetre.setLocationRelativeTo(null);
+//        fenetre.setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
+//        
+//        JPanel panneau = new JPanel();
+//        
+//        JLabel identifiant = new JLabel("Identifiant : ");
+//        JTextField champIdentifiant = new JTextField("..........");
+//        JLabel password = new JLabel("Mot de Passe : ");
+//        JTextField champPassword = new JTextField("..........");
+//        JButton submit = new JButton("Se connecter");
+//        
+//        panneau.add(identifiant);
+//        panneau.add(champIdentifiant);
+//        panneau.add(password);
+//        panneau.add(champPassword);
+//        panneau.add(submit);
+//        
+//        fenetre.add(panneau);
+//        fenetre.setVisible(true);
+//    }
+//}
+
+
+package dev;
+
+import javax.swing.*;
+
+public class Connexion {
+    public static void main(String[] args) {
+        SwingUtilities.invokeLater(() -> {
+            JFrame fenetre = new JFrame("Page de connexion");
+            fenetre.setSize(350, 200);
+            fenetre.setLocationRelativeTo(null);
+            fenetre.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+
+            JPanel panneau = new JPanel();
+
+            JLabel identifiant = new JLabel("Identifiant : ");
+            JTextField champIdentifiant = new JTextField(15);
+            JLabel password = new JLabel("Mot de passe : ");
+            JPasswordField champPassword = new JPasswordField(15);
+            JButton submit = new JButton("Se connecter");
+
+            panneau.add(identifiant);
+            panneau.add(champIdentifiant);
+            panneau.add(password);
+            panneau.add(champPassword);
+            panneau.add(submit);
+
+            fenetre.add(panneau);
+            fenetre.setVisible(true);
+        });
+    }
+}
