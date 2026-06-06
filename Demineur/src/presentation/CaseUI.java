@@ -4,6 +4,8 @@
  */
 package presentation;
 
+import java.net.URL;
+import javax.swing.ImageIcon;
 import javax.swing.JButton;
 import metier.Case;
 
@@ -13,9 +15,38 @@ import metier.Case;
  */
 public class CaseUI extends JButton{
     
-    private Case caseMetier;
+    private final Case caseMetier;
     
     public CaseUI(Case caseMetier){
         this.caseMetier = caseMetier;
+        EcouteurCaseUI ecouteur = new EcouteurCaseUI();
+        this.addMouseListener(ecouteur);
+        this.afficherMine();
+    }
+    
+    public void afficher(){
+        if(this.caseMetier.isDevoilee()){
+            this.afficherContenu();
+        }
+    }
+    
+    public void afficherContenu(){
+
+    }
+    
+    public Case getCaseMetier(){
+        return this.caseMetier;
+    }
+    
+    public void rafraichir(){
+        URL url = getClass().getResource("/images/drapeau.png");
+        ImageIcon icone = new ImageIcon(url);
+        this.setIcon(icone);
+    }
+    
+    private void afficherMine(){
+        URL url = getClass().getResource("/images/mine.png");
+        ImageIcon icone = new ImageIcon(url);
+        this.setIcon(icone);
     }
 }

@@ -37,6 +37,14 @@ public class Case {
             this.etat = EtatCaseEnum.DEVOILE;
         }
     }
+    
+    public boolean isDevoilee(){
+        return this.etat == EtatCaseEnum.DEVOILE;
+    }
+
+    public boolean isMarquee(){
+        return this.etat == EtatCaseEnum.MARQUE;
+    }
 
     public String getContenu() {
         List<Case> voisines = this.getVoisines();

@@ -42,6 +42,16 @@ public class Partie {
         }
         return this.cases.get(position);
     }
+    
+    public void terminerAvecEchec(){
+        
+    }
+    
+    public void toutDevoiler(){
+        for (Case _case : cases) {
+            _case.devoiler();
+        }
+    }
 
     public LocalDate getHeureDebut() {
         return heureDebut;

@@ -6,6 +6,8 @@ package presentation;
 
 import java.awt.BorderLayout;
 import java.awt.GridLayout;
+import java.util.ArrayList;
+import java.util.List;
 import javax.swing.JFrame;
 import javax.swing.JPanel;
 import javax.swing.WindowConstants;
@@ -19,7 +21,8 @@ import metier.Partie;
 public class Plateau extends JFrame{
     
     private Partie partie;
-    private JPanel champ;
+    private JPanel champ = new JPanel();
+    private List<CaseUI> casesUIs = new ArrayList();
     
     public Plateau(Partie partie){
         this.partie = partie;
@@ -29,6 +32,12 @@ public class Plateau extends JFrame{
         this.setLayout(new BorderLayout());
         this.initialiserChamp();
         this.add(champ, BorderLayout.CENTER);
+    }
+    
+    public void afficher(){
+        for(CaseUI casesUI : casesUIs){
+            casesUI.afficher();
+        }
     }
     
     private void initialiserChamp(){
