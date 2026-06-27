@@ -1,0 +1,21 @@
+# Ignore build output and compiled classes
+**/build/
+**/*.class
+
+# Ignore NetBeans private project metadata
+**/nbproject/private/
+
+# Ignore JDBC1 temporary or generated files
+/jdbc1/nbproject/private/
+/jdbc1/build/
+
+# Ignore IDE and OS generated files
+*.log
+*.tmp
+*.swp
+*.DS_Store
+Thumbs.db
+
+# Ignore user-specific files
+*.user
+*.suo
