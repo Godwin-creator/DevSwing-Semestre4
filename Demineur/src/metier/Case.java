@@ -33,8 +33,14 @@ public class Case {
     }
 
     public void devoiler() {
+        this.partie.demarrer(this);
         if (this.etat == EtatCaseEnum.INITIAL) {
             this.etat = EtatCaseEnum.DEVOILE;
+            if (this.minee) {
+                this.partie.terminerAvecEchec();
+                return;
+            }
+            this.devoilerVoisines();
         }
     }
     

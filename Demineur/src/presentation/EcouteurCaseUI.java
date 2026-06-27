@@ -12,17 +12,26 @@ import javax.swing.SwingUtilities;
  *
  * @author Godwin
  */
-public class EcouteurCaseUI extends MouseAdapter{
+public class EcouteurCaseUI extends MouseAdapter {
 
     @Override
     public void mouseClicked(MouseEvent e) {
-        if(SwingUtilities.isRightMouseButton(e)){
-            System.out.println("Clic droit");
+
+        CaseUI caseUI = (CaseUI) e.getSource();
+
+        if (SwingUtilities.isRightMouseButton(e)) {
+//            System.out.println("Clic droit");
+               caseUI.getCaseMetier().marquer();
+               caseUI.afficher();
         }
-        if(SwingUtilities.isLeftMouseButton(e)){
-            System.out.println("Clic gauche");
+        if (SwingUtilities.isLeftMouseButton(e)) {
+//            System.out.println("Clic gauche");
+               caseUI.getCaseMetier().devoiler();
+               caseUI.getPlateau().afficher();
         }
+        
         super.mouseClicked(e); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/OverriddenMethodBody
+
     }
-    
+
 }

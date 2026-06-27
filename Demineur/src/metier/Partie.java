@@ -7,6 +7,7 @@ package metier;
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Random;
 
 /**
  *
@@ -22,18 +23,42 @@ public class Partie {
     private Minuteur minuteur;
     private CompteurMine compteMine;
     private Niveau niveau;
+    private EtatJeuEnum etat;
 
     public Partie(Niveau niveau) {
         this.niveau = niveau;
+        this.etat = EtatJeuEnum.ATTENTE;
         int nombreCases = niveau.getNombreCases();
         for (int i = 0; i < nombreCases; i++) {
             // "case" est un mot résérvé du langage et donc on ajoute "_" au debut pour le garder
             Case _case = new Case(this);
-
             this.cases.add(_case);
         }
     }
+    
+    public void demarrer(Case premiereCase){
+        if(this.etat == EtatJeuEnum.ATTENTE){
+            this.etat = EtatJeuEnum.ENCOURS;
+            this.setMines(premiereCase);
+        }
+    }
 
+    
+    public void setMines(Case caseExceptee){
+        int nombreMines = this.niveau.getNombreMines();
+        int nombreCases = this.niveau.getNombreCases();
+        int compteur = 0;
+        Random random = new Random();
+        while(compteur < nombreMines){
+            int position = random.nextInt(nombreCases);
+            Case _case = this.cases.get(position);
+            if(!_case.isMinee() && _case != caseExceptee){
+                _case.setMine();
+                compteur ++;
+            }
+        }
+    }
+    
     public Case getCase(int ligne, int colonne) throws Exception {
         int nombreColonnes = this.niveau.getNombreColonnes();
         int position = ligne * nombreColonnes + colonne;
@@ -44,6 +69,11 @@ public class Partie {
     }
     
     public void terminerAvecEchec(){
+        this.etat = EtatJeuEnum.TERMINER;
+        this.toutDevoiler();
+    }
+    
+    public void terminerAvecVictoire(){
         
     }
     
