@@ -7,6 +7,7 @@ import java.sql.DriverManager;
 import java.sql.Connection;
 import java.sql.SQLException;
 import java.sql.Statement;
+import java.sql.PreparedStatement;
 
 /**
  *
@@ -19,24 +20,30 @@ public class Jdbc1 {
      */
     public static void main(String[] args) {
         // TODO code application logic here
-        ajouter();
+        getConnection();
+        //ajouter();
         //trouver();
-        connexionUtilisateur();
+        //connexionUtilisateurV2();
     }
     
-    private static void connexionUtilisateur(){
-        String login = "toto";
-        //String motDePasse = "12323";
+    private static void connexionUtilisateurV2(){
+        String login = "user1";
+        String motDePasse = "123123";
         
         //Avec une injection sql, on peut avoir une connexion etablie vu que '1' = '1'
-        String motDePasse = "1' or '1' = '1";
+        //String motDePasse = "1' or '1' = '1";
         
         Connection connexion = getConnection();
         
-        String sql = "SELECT * FROM utilisateurs WHERE identifiant = '"+login+"'"+"AND mot_de_passe = '" + motDePasse + "';";
+        //String sql = "SELECT * FROM utilisateurs WHERE identifiant = '"+login+"'"+"AND mot_de_passe = '" + motDePasse + "';";
+        String sql = "SELECT * FROM utilisateurs WHERE identifiant =  ? "+"AND mot_de_passe = ?;";
         try {
-            Statement etat = connexion.createStatement();
-            java.sql.ResultSet resultat = etat.executeQuery(sql);
+            PreparedStatement etat = connexion.prepareStatement(sql);
+            
+            etat.setString(1, login);
+            etat.setString(2, motDePasse);
+            
+            java.sql.ResultSet resultat = etat.executeQuery();
             if(resultat.next()){
                 System.out.println("Connexion etablie avec succes");
             } else {
@@ -49,6 +56,37 @@ public class Jdbc1 {
         }
     }
     
+        private static void connexionUtilisateurV3(){
+         Utilisateur utilisateur = new Utilisateur("user1", "123123");
+        String login = "user1";
+        String motDePasse = "123123";
+        
+        //Avec une injection sql, on peut avoir une connexion etablie vu que '1' = '1'
+        //String motDePasse = "1' or '1' = '1";
+        
+        Connection connexion = getConnection();
+        
+        //String sql = "SELECT * FROM utilisateurs WHERE identifiant = '"+login+"'"+"AND mot_de_passe = '" + motDePasse + "';";
+        String sql = "SELECT * FROM utilisateurs WHERE identifiant =  ? "+"AND mot_de_passe = ?;";
+        try {
+            PreparedStatement etat = connexion.prepareStatement(sql);
+            
+            etat.setString(1, utilisateur.getIdentifiant());
+            etat.setString(2, utilisateur.getMotDePasse());
+            
+            java.sql.ResultSet resultat = etat.executeQuery();
+            if(resultat.next()){
+                System.out.println("Connexion etablie avec succes");
+            } else {
+                System.out.println("Identifiant ou mot de passe incorrect");
+            }
+            etat.close();
+            connexion.close();
+        } catch (SQLException e) {
+            System.out.println(e.getMessage());
+        }
+    }
+        
     private static void trouver(){
         Connection connexion = getConnection();
         
@@ -88,8 +126,8 @@ public class Jdbc1 {
         String login = "jdbc" ;
         String motDePasse = "2006FORGIVE";
         try {
-            Connection connexion = DriverManager.getConnection(url, login, motDePasse); ;
-            //System.out.println("Connexion etablie avec succes !");
+            Connection connexion = DriverManager.getConnection(url, login, motDePasse);
+            System.out.println("Connexion etablie avec succes !");
             return connexion;
         } catch (Exception e) {
             //System.out.println("Connexion échouée !");
